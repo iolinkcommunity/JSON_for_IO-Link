@@ -10,9 +10,29 @@
 
 #### OpenAPI 3 document
 
+- Harmonization of returned error codes (issue #222)
+- Parameter write value exceeding the 232-octet ISDU maximum: expected error code is unspecified (202 vs. 311)
+(issue #223)
+- Return 701 on empty object body on value-write endpoints (issue #226)
+- Add minProperties for post process data and parameter requests (issue #226)
+- Remove three data-set error declarations on the MQTT endpoints which can never occur (702/703) (issue #225)
+- Remove 702 error code declaration in favor of the specific 501/502/503 codes (issue #226)
+- Add description for ordering events (issue #228)
+- Add description regarding parameter persistence (issue #229)
+- Define the mapping of ISDU ErrorTypes to error codes 309 and 311 (issue #237)
+- Declare error 103 under HTTP 404 on every operation (issue #239)
+- Describe the response to a block write rejected by the Device (issue #241)
+- Add maxItems for the process data byteArray and describe error (issue #242)
+- Correct the cycleTime description of the port configuration (issue #243)
+- Add the Base64 pattern to the Data Storage content schema (issue #223)
+- Use error 701 for an empty content object in a block write (issue #254)
+- Add the optional details member to the error object (issue #230)
+
+
 | Endpoint | Description | M/O/C |
 |---|---|---|
 | *[POST] /devices/{deviceAlias}/blockparameterization* | Write or read one or more parameters using the block parameterization method. Optional since 2.1.0 (issue #240); support is indicated by `blockParameterizationSupported` in GET /gateway/capabilities. | O |
+
 
 ## Version 2.0.0
 
