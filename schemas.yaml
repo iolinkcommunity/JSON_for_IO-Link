@@ -2102,10 +2102,19 @@ schemas:
       - message
     properties:
       code:
+        description: Identifies the error (see A.2). Clients evaluate the code, not the message.
         type: integer
         minimum: 0
       message:
         $ref: "#/schemas/ioddDescriptionText"
+      details:
+        description: >-
+          Optional implementation specific information on the error, for example the position of a JSON
+          parser error, the offending member of the request or the text of an IO-Link ErrorType. The content
+          is not standardized.
+        type: string
+        minLength: 1
+        example: "Unexpected character '}' at line 3, column 1"
   ipAddress:
     type: string
     format: ipv4
