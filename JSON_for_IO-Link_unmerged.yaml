@@ -110,7 +110,8 @@ info:
       **b)** If parts of POST requests are not applicable, the HTTP response has a different HTTP status code than 2xx. The body of this HTTP response shall contain the Error object. \
       **c)** If multiple errors occur while processing the request only the first detected error shall be responded. \
       **d)** Errors 305 and 306 (see A.2) can be returned to requests when there are query parameters added to the URL. \
-      **e)** If REST API commands are not available, error 103 (see A.2) shall be responded with HTTP status 404 (Not Found).
+      **e)** If REST API commands are not available, error 103 (see A.2) shall be responded with HTTP status 404 (Not Found). \
+      **f)** The `code` of the Error object identifies the error; a client shall evaluate the `code` and not the `message`. The `message` contains the text defined for the code in A.2. Implementation specific information, for example the position of a JSON parser error, the offending member of the request or the text of an IO-Link ErrorType, may be given in the optional member `details`. Its content is not standardized.
 
     ## Parameter persistence
 
