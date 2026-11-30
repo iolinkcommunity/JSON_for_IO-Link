@@ -3923,7 +3923,8 @@ paths:
             ParamDownloadStore (ErrorType 0x8041, inconsistent parameter set; IO-Link Interface and System
             Specification V1.1.4, 10.3.5) is answered with error 311 and iolinkError.code 0x8041 for the
             request as a whole. No per-parameter results are returned in this case, since no parameter of
-            the block has been applied.
+            the block has been applied. A parameter whose content is an empty object is answered with error
+            701, as for the parameter value writes.
           content:
             application/json:
               schema:
