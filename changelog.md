@@ -11,8 +11,7 @@
 #### OpenAPI 3 document
 
 - Harmonization of returned error codes (issue #222)
-- Add maxItems for the parameter value arrays, a longer value is answered with error 206 (202 vs. 311)
-(issue #224)
+- Add maxItems for the parameter value arrays, a longer value is answered with error 206 (issue #224)
 - Return 701 on empty object body on value-write endpoints (issue #226)
 - Add minProperties for post process data and parameter requests (issue #226)
 - Remove three data-set error declarations on the MQTT endpoints which can never occur (702/703) (issue #225)
