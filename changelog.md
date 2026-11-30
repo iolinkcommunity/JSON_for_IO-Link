@@ -11,12 +11,12 @@
 #### OpenAPI 3 document
 
 - Harmonization of returned error codes (issue #222)
-- Parameter write value exceeding the 232-octet ISDU maximum: expected error code is unspecified (202 vs. 311)
-(issue #223)
+- Add maxItems for the parameter value arrays, a longer value is answered with error 206 (202 vs. 311)
+(issue #224)
 - Return 701 on empty object body on value-write endpoints (issue #226)
 - Add minProperties for post process data and parameter requests (issue #226)
 - Remove three data-set error declarations on the MQTT endpoints which can never occur (702/703) (issue #225)
-- Remove 702 error code declaration in favor of the specific 501/502/503 codes (issue #226)
+- Remove 702 error code declaration in favor of the specific 501/502/503 codes (issue #227)
 - Add description for ordering events (issue #228)
 - Add description regarding parameter persistence (issue #229)
 - Define the mapping of ISDU ErrorTypes to error codes 309 and 311 (issue #237)
@@ -27,7 +27,7 @@
 - Add the Base64 pattern to the Data Storage content schema (issue #223)
 - Use error 701 for an empty content object in a block write (issue #254)
 - Add the optional details member to the error object (issue #230)
-
+- A request body without a mandatory member is answered with error 701 (issue #238)
 
 | Endpoint | Description | M/O/C |
 |---|---|---|
