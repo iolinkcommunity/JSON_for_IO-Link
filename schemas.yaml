@@ -2102,10 +2102,19 @@ schemas:
       - message
     properties:
       code:
+        description: Identifies the error (see A.2). Clients evaluate the code, not the message.
         type: integer
         minimum: 0
       message:
         $ref: "#/schemas/ioddDescriptionText"
+      details:
+        description: >-
+          Optional implementation specific information on the error, for example the position of a JSON
+          parser error, the offending member of the request or the text of an IO-Link ErrorType. The content
+          is not standardized.
+        type: string
+        minLength: 1
+        example: "Unexpected character '}' at line 3, column 1"
   ipAddress:
     type: string
     format: ipv4
@@ -2695,7 +2704,8 @@ schemas:
       - $ref: "#/schemas/errorObject"
       - description: >-
           The provided data set is incomplete: the request body lacks a member that the request schema marks
-          as required, or it is an empty object where the request schema requires at least one member
+          as required, or the request body or an object in it (for example the content of a parameter in a
+          block write) is an empty object where the request schema requires at least one member
           (minProperties). Applies to every operation whose request schema has required members.
       - type: object
         properties:
