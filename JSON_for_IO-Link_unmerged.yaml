@@ -110,7 +110,7 @@ info:
       **b)** If parts of POST requests are not applicable, the HTTP response has a different HTTP status code than 2xx. The body of this HTTP response shall contain the Error object. \
       **c)** If multiple errors occur while processing the request only the first detected error shall be responded. \
       **d)** Errors 305 and 306 (see A.2) can be returned to requests when there are query parameters added to the URL. \
-      **e)** If REST API commands are not available, error 103 (see A.2) shall be responded.
+      **e)** If REST API commands are not available, error 103 (see A.2) shall be responded with HTTP status 404 (Not Found).
 
     ## Parameter persistence
 
@@ -2806,9 +2806,9 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - $ref: "./schemas.yaml#/schemas/errorObject_103"
                   - $ref: "./schemas.yaml#/schemas/errorObject_104"
                   - $ref: "./schemas.yaml#/schemas/errorObject_201"
+                  - $ref: "./schemas.yaml#/schemas/errorObject_701"
         "401":
           $ref: "#/components/responses/HTTP_401"
         "403":
@@ -2819,6 +2819,7 @@ paths:
             application/json:
               schema:
                 oneOf:
+                  - $ref: "./schemas.yaml#/schemas/errorObject_103"
                   - $ref: "./schemas.yaml#/schemas/errorObject_302"
                   - $ref: "./schemas.yaml#/schemas/errorObject_303"
         "500":
@@ -3501,7 +3502,6 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - $ref: "./schemas.yaml#/schemas/errorObject_103"
                   - $ref: "./schemas.yaml#/schemas/errorObject_104"
                   - $ref: "./schemas.yaml#/schemas/errorObject_201"
                   - $ref: "./schemas.yaml#/schemas/errorObject_202"
@@ -3708,7 +3708,6 @@ paths:
             application/json:
               schema:
                 oneOf:
-                  - $ref: "./schemas.yaml#/schemas/errorObject_103"
                   - $ref: "./schemas.yaml#/schemas/errorObject_104"
                   - $ref: "./schemas.yaml#/schemas/errorObject_201"
                   - $ref: "./schemas.yaml#/schemas/errorObject_202"
@@ -3757,7 +3756,7 @@ paths:
       tags:
         - devices
       summary: >-
-        Write or read one or more parameters using the block parameterization method.
+        Write or read one or more parameters using the block parameterization method. Optional.
       description: Write or read one or more parameters using the block parameterization method. If there are no restrictions for writing, the objects will be modified. Otherwise an error will be returned.
       parameters:
         - $ref: "#/components/parameters/deviceAlias"
@@ -3918,7 +3917,12 @@ paths:
                           code: 32817
                           message: Parameter value above limit
         "400":
-          description: Bad Request
+          description: >-
+            Bad Request. A block write that the Device rejects as a whole at ParamDownloadEnd or
+            ParamDownloadStore (ErrorType 0x8041, inconsistent parameter set; IO-Link Interface and System
+            Specification V1.1.4, 10.3.5) is answered with error 311 and iolinkError.code 0x8041 for the
+            request as a whole. No per-parameter results are returned in this case, since no parameter of
+            the block has been applied.
           content:
             application/json:
               schema:
